@@ -5,8 +5,11 @@
   "packageRules": [
     {
       "matchDatasources": ["deb"],
+      "groupName": "debian packages",
       "registryUrls": [
-        "https://deb.debian.org/debian?suite=trixie&components=main&binaryArch=arm64"
+        "https://deb.debian.org/debian?suite=trixie&components=main&binaryArch=arm64",
+        "https://deb.debian.org/debian?suite=trixie-updates&components=main&binaryArch=arm64",
+        "https://deb.debian.org/debian-security?suite=trixie-security&components=main&binaryArch=arm64"
       ]
     },
     {
