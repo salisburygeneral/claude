@@ -3,18 +3,18 @@ FROM debian:trixie-slim
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       bubblewrap=0.12.0-1~deb13u1 \
-      ca-certificates=20250419 \
-      curl=8.14.1-2+deb13u5 \
+      ca-certificates=20250419+deb13u1 \
+      curl=8.14.1-2+deb13u7 \
       gnupg=2.4.7-21+deb13u1 \
-      jq=1.7.1-6+deb13u3 \
-      nodejs=20.19.2+dfsg-1+deb13u2 \
+      jq=1.7.1-6+deb13u4 \
+      nodejs=20.19.2+dfsg-1+deb13u3 \
       npm=9.2.0~ds1-3 \
       python3=3.13.5-1 \
       ripgrep=14.1.1-1+b4 \
       socat=1.8.0.3-1+deb13u1 \
  && rm -rf /var/lib/apt/lists/*
 
-COPY --from=golang:1.27.1-trixie /usr/local/go /usr/local/go
+COPY --from=golang:1.27.5-trixie /usr/local/go /usr/local/go
 ENV PATH=/home/claude/go/bin:/usr/local/go/bin:$PATH
 
 RUN install -d -m 0755 /etc/apt/keyrings \
@@ -26,11 +26,11 @@ RUN install -d -m 0755 /etc/apt/keyrings \
 RUN apt-get update \
       -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/claude-code.list \
       -o Dir::Etc::sourceparts=/dev/null \
- && apt-get install -y --no-install-recommends claude-code=2.1.282-1 \
+ && apt-get install -y --no-install-recommends claude-code=2.1.358-1 \
  && rm -rf /var/lib/apt/lists/*
 
 # renovate: datasource=npm depName=@anthropic-ai/sandbox-runtime
-ARG SANDBOX_RUNTIME_VERSION=0.0.77
+ARG SANDBOX_RUNTIME_VERSION=0.0.84
 RUN npm install -g --no-fund "@anthropic-ai/sandbox-runtime@${SANDBOX_RUNTIME_VERSION}" \
  && rm -rf /root/.npm
 
